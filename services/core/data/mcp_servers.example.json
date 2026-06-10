@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy to mcp_servers.json (same folder) to enable MCP servers. Restart the backend after editing. Each server's tools become available to agents that request them (e.g. the Frontend agent requests 'mcp:figma').",
+  "servers": [
+    {
+      "name": "figma",
+      "transport": "sse",
+      "url": "http://127.0.0.1:3845/sse",
+      "_note": "Figma desktop app -> Preferences -> enable 'Dev Mode MCP server'. Confirm the port (often 3845). Dev Mode is a paid Figma feature; without it, fidelity falls back to screenshot+metadata."
+    }
+  ]
+}

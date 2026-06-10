@@ -1,0 +1,11 @@
+# Use Python 3.12 or 3.13 (NOT 3.14 yet — pydantic-core has no 3.14 wheel,
+# so pip would try to compile Rust from source and fail).
+# Loosened pins so pip grabs current wheels for your interpreter.
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+anthropic>=0.40
+python-dotenv>=1.0,<2.0
+pydantic>=2.9,<3.0
+httpx>=0.27
+mcp>=1.2
+claude-agent-sdk>=0.2

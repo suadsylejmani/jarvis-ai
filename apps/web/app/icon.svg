@@ -1,0 +1,39 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- dark HUD base, matching app background -->
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0%" stop-color="#0c1a26"/>
+      <stop offset="70%" stop-color="#05080d"/>
+      <stop offset="100%" stop-color="#03050a"/>
+    </radialGradient>
+    <!-- glowing teal -> white for the J -->
+    <linearGradient id="j" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#aef6fb"/>
+      <stop offset="100%" stop-color="#38e1e8"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- rounded base so the mark reads on light or dark tabs -->
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#bg)" stroke="#15303a" stroke-width="1"/>
+
+  <g filter="url(#glow)">
+    <!-- outer teal reactor ring -->
+    <circle cx="32" cy="32" r="21" fill="none" stroke="#38e1e8" stroke-width="1.6"/>
+    <!-- inner ring framing the J -->
+    <circle cx="32" cy="32" r="13" fill="none" stroke="#1d7e84" stroke-width="1"/>
+    <!-- soft core glow behind the letter -->
+    <circle cx="32" cy="33" r="7" fill="#38e1e8" opacity="0.18"/>
+    <!-- J monogram -->
+    <path d="M35 22 V34.5 C35 40 30.5 42.6 26 40.7 C23.8 39.8 22.7 37.7 22.8 35.6"
+          fill="none" stroke="url(#j)" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+# =============================================================================
+# Jarvis monorepo — root .gitignore
+# =============================================================================
+
+# --------------- Secrets & environment files ---------------------------------
+# Never commit keys, tokens, or local overrides — use *.example as the template
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+!*.local.example
+
+# --------------- Backend: Python / FastAPI -----------------------------------
+services/core/.venv/
+services/core/venv/
+services/core/.python-version
+
+# Compiled / cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.cache/
+pip-wheel-metadata/
+
+# Test / coverage / type-check artefacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.cover
+
+# --------------- Backend: runtime data (contains live secrets) ---------------
+# The SQLite DB holds full conversation history and tool call logs
+services/core/data/*.db
+services/core/data/*.db-shm
+services/core/data/*.db-wal
+
+# settings.json is written by the UI Settings page and stores API keys in plain text
+services/core/data/settings.json
+
+# mcp_servers.json may contain internal URLs or tokens; commit the *.example instead
+services/core/data/mcp_servers.json
+
+# --------------- Frontend: Next.js -------------------------------------------
+apps/web/node_modules/
+apps/web/.next/
+apps/web/out/
+apps/web/build/
+apps/web/.turbo/
+
+# --------------- IDE & OS ----------------------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*.iml
+
+# --------------- Logs & misc -------------------------------------------------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
